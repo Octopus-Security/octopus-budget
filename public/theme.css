@@ -297,7 +297,7 @@ body.login-page {
     position: fixed;
     top: 0;
     right: 0;
-    width: 380px;
+    width: min(380px, 100%);
     height: 100%;
     max-height: 100vh;
     background: #111;
@@ -474,6 +474,7 @@ body.login-page {
 
     /* Tables scroll horizontally instead of overflowing */
     .card { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    /* layout-ok: fixed-width — tables already scroll inside .card and .table-wrap, so the 500px floor keeps columns readable */
     table { min-width: 500px; }
 
     /* Cards stack nicely */

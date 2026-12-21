@@ -28,7 +28,7 @@
         <% if (snapshots.length === 0) { %>
             <div class="card"><p class="empty-state">No history yet. Open the dashboard a few times over the coming days and your trends will appear here.</p></div>
         <% } else { %>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:20px;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:20px;">
                 <div class="card"><h2>💎 Net Worth</h2><canvas id="netWorthChart" height="200"></canvas></div>
                 <div class="card"><h2>💳 Debt &amp; BNPL Used</h2><canvas id="debtChart" height="200"></canvas></div>
                 <div class="card"><h2>💵 Monthly Income vs Subscriptions</h2><canvas id="cashflowChart" height="200"></canvas></div>
