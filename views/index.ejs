@@ -15,6 +15,7 @@
             <h1>💰 Budget Tracker</h1>
             <div class="nav-links">
                 <a href="/">Dashboard</a>
+                <a href="/cards">💳 Cards</a>
                 <a href="/graphs">📈 Trends</a>
                 <a href="/settings">Settings</a>
                 <button class="scratchpad-toggle" onclick="toggleCalculator()" title="Calculator">🔢 Calculator</button>
@@ -336,6 +337,7 @@
                 <div style="display:flex; flex-direction:column; gap:20px; min-width:0;">
                 <div class="card">
                     <h2>💳 Debts</h2>
+                    <p><a href="/cards" style="color:#2ecc71">Credit cards: APRs, limits, promo dates &rarr;</a></p>
                     <% if (debts.length > 0) { %>
                     <div class="table-wrap"><table>
                         <tr>
@@ -353,7 +355,7 @@
                                 const util = lim ? Math.min(100, (bal / lim) * 100) : null;
                             %>
                             <tr>
-                                <td><%= debt.name %></td>
+                                <td><%= debt.kind === 'card' ? '💳 ' : '' %><%= debt.name %></td>
                                 <td>$<%= bal.toFixed(2) %></td>
                                 <td><%= lim !== null && lim !== undefined ? '$' + lim.toFixed(2) : '—' %></td>
                                 <td>

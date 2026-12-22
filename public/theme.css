@@ -521,3 +521,29 @@ body.login-page {
 @media (max-width: 640px), (pointer: coarse) {
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea { font-size: 16px !important; }
 }
+
+/* ── Credit cards page (/cards): one block per card, never a table ───────── */
+.cc-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.cc-stat { background: #161616; border: 1px solid #252525; border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.cc-stat .cc-label { display: block; color: #777; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.cc-stat .cc-value { display: block; font-size: 22px; font-weight: 700; color: #e8e8e8; overflow-wrap: break-word; }
+.cc-card { border-left: 4px solid #2ecc71; margin-bottom: 16px; }
+.cc-card.band-ok { border-left-color: #8bd96b; } .cc-card.band-high { border-left-color: #e3b341; } .cc-card.band-danger { border-left-color: #e55; } .cc-card.band-none { border-left-color: #444; }
+.cc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 12px; flex-wrap: wrap; }
+.cc-head h3 { font-size: 1.1rem; color: #e8e8e8; margin: 0; }
+.cc-sub { color: #888; font-size: 0.9rem; }
+.cc-apr { font-size: 2rem; font-weight: 700; color: #e8e8e8; line-height: 1.1; margin: 10px 0 2px; }
+.cc-apr small { font-size: 0.85rem; color: #888; font-weight: 400; }
+.cc-aprs { display: flex; flex-wrap: wrap; gap: 4px 16px; color: #999; font-size: 0.9rem; }
+.cc-bar { background: #222; border-radius: 4px; height: 8px; overflow: hidden; margin: 6px 0 4px; }
+.cc-bar > div { height: 100%; border-radius: 4px; background: #3fb950; }
+.band-ok .cc-bar > div { background: #8bd96b; } .band-high .cc-bar > div { background: #e3b341; } .band-danger .cc-bar > div { background: #e55; }
+.cc-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px 16px; margin: 12px 0 0; }
+.cc-facts div { min-width: 0; } .cc-facts dt { color: #777; font-size: 12px; } .cc-facts dd { margin: 0; color: #d4d4d4; overflow-wrap: break-word; }
+.cc-warn { color: #e3b341; font-weight: 600; }
+.cc-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.cc-actions form { margin: 0; }
+.cc-actions .btn, .cc-actions button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.cc-note { color: #999; font-size: 0.85rem; margin: 0 0 12px; }
+.cc-form .form-group input, .cc-form .form-group select, .cc-form .form-group textarea { min-height: 44px; font-size: 16px; }
+.cc-form button[type="submit"] { min-height: 44px; }

@@ -174,6 +174,7 @@ async function ensureUserDb(username) {
     if (!p) {
         p = (async () => {
             const { sequelize } = getDatabase(username);
+            await getDatabase.ensureCardColumns(sequelize); // additive, before sync sees the model
             await sequelize.sync({ alter: true });
             await getDatabase.ensureIndexes(sequelize);
             _seededUsers.add(username);
@@ -1051,6 +1052,7 @@ app.delete('/api/debts/:id', authenticateJWT, async (req, res) => {
 
 // Paycheck plan + debt planner (planner/). Registered after requireLogin exists.
 require('./planner/routes').register(app, { requireLogin, getDatabase });
+require('./lib/cards-routes').register(app, { requireLogin, authenticateJWT, getDatabase });
 
 app.listen(port, () => {
   console.log(`Budget Tracker app listening at http://localhost:${port}`);
