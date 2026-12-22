@@ -1,0 +1,102 @@
+<%- include('partials/planner_head') %>
+<%
+  const e = editing || {};
+  const v = (k) => (e[k] === null || e[k] === undefined ? '' : e[k]);
+  const dateVal = (k) => (e[k] ? String(e[k]).slice(0, 10) : '');
+%>
+
+<div class="card">
+    <h2>💳 Credit cards</h2>
+    <% if (!cards.length) { %>
+        <p class="empty-state">No cards yet. Add one below to see its APR, limit and due dates.</p>
+    <% } else { %>
+    <div class="cc-summary">
+        <div class="cc-stat"><span class="cc-label">Total balance</span><span class="cc-value"><%= fmt(summary.totalBalance) %></span></div>
+        <div class="cc-stat"><span class="cc-label">Total limit</span><span class="cc-value"><%= summary.totalLimit ? fmt(summary.totalLimit) : '—' %></span></div>
+        <div class="cc-stat"><span class="cc-label">Utilization</span><span class="cc-value"><%= summary.utilization === null ? '—' : Math.round(summary.utilization * 100) + '%' %></span></div>
+        <div class="cc-stat"><span class="cc-label">Interest this month (est.)</span><span class="cc-value"><%= fmt(summary.interestThisMonth) %></span></div>
+        <div class="cc-stat"><span class="cc-label">Highest APR</span><span class="cc-value"><%= summary.highestApr ? summary.highestApr.apr + '%' : '—' %></span><span class="cc-sub"><%= summary.highestApr ? summary.highestApr.name : '' %></span></div>
+    </div>
+    <p class="cc-note">Highest APR first. Interest is balance &times; APR &divide; 12, a rough guide.</p>
+    <% } %>
+
+    <% cards.forEach(function (c) { %>
+    <div class="card cc-card band-<%= c.band %>">
+        <div class="cc-head">
+            <h3><%= c.name %></h3>
+            <span class="cc-sub"><%= [c.issuer, c.network].filter(Boolean).join(' · ') %><%= c.last4 ? ' •••• ' + c.last4 : '' %></span>
+        </div>
+
+        <div class="cc-apr"><%= c.interest_rate === null || c.interest_rate === undefined ? '—' : c.interest_rate + '%' %> <small>Purchase APR</small></div>
+        <div class="cc-aprs">
+            <% if (c.cash_advance_apr !== null && c.cash_advance_apr !== undefined) { %><span>Cash advance <%= c.cash_advance_apr %>%</span><% } %>
+            <% if (c.balance_transfer_apr !== null && c.balance_transfer_apr !== undefined) { %><span>Balance transfer <%= c.balance_transfer_apr %>%</span><% } %>
+            <% if (c.promo_apr !== null && c.promo_apr !== undefined) { %>
+                <span class="<%= c.promoSoon ? 'cc-warn' : '' %>">Promo <%= c.promo_apr %>%<% if (c.promoLeft !== null) { %>, ends in <%= c.promoLeft %> day<%= c.promoLeft === 1 ? '' : 's' %><%= c.promoSoon ? ' ⚠' : '' %><% } else if (c.promo_ends) { %> (ended <%= c.promo_ends %>)<% } %></span>
+            <% } %>
+        </div>
+
+        <div style="margin-top:12px;">
+            <strong><%= fmt(c.balance || 0) %></strong>
+            <span class="cc-sub"><%= c.credit_limit ? ' of ' + fmt(c.credit_limit) + ' (' + c.utilPct + '% used, ' + fmt(c.available) + ' available)' : ' — no limit set' %></span>
+            <% if (c.util !== null) { %><div class="cc-bar"><div style="width:<%= Math.min(100, c.utilPct) %>%"></div></div><% } %>
+        </div>
+
+        <dl class="cc-facts">
+            <% if (c.minimum_payment !== null && c.minimum_payment !== undefined) { %><div><dt>Minimum payment</dt><dd><%= fmt(c.minimum_payment) %></dd></div><% } %>
+            <% if (c.nextDue) { %><div><dt>Next due</dt><dd><%= c.nextDue %></dd></div><% } %>
+            <% if (c.nextStatement) { %><div><dt>Next statement</dt><dd><%= c.nextStatement %></dd></div><% } %>
+            <% if (c.grace_days !== null && c.grace_days !== undefined) { %><div><dt>Grace period</dt><dd><%= c.grace_days %> days</dd></div><% } %>
+            <% if (c.balance > 0) { %><div><dt>Interest this month (est.)</dt><dd><%= fmt(c.monthlyInterest) %></dd></div><% } %>
+            <% if (c.annual_fee) { %><div><dt>Annual fee</dt><dd><%= fmt(c.annual_fee) %><%= c.annual_fee_month ? ' in month ' + c.annual_fee_month : '' %><% if (c.feeNextMonth) { %> <span class="cc-warn">(next month)</span><% } %></dd></div><% } %>
+            <% if (c.opened) { %><div><dt>Opened</dt><dd><%= String(c.opened).slice(0, 10) %></dd></div><% } %>
+            <% if (c.rewards) { %><div><dt>Rewards</dt><dd><%= c.rewards %></dd></div><% } %>
+            <% if (c.notes) { %><div><dt>Notes</dt><dd><%= c.notes %></dd></div><% } %>
+        </dl>
+
+        <div class="cc-actions">
+            <a class="btn" href="/cards?edit=<%= c.id %>#card-form">Edit</a>
+            <form method="post" action="/cards/<%= c.id %>/delete" data-confirm="Delete <%= c.name %>? This removes it from your debts too." data-confirm-label="Delete">
+                <button type="submit" class="delete-btn">Delete</button>
+            </form>
+        </div>
+    </div>
+    <% }) %>
+</div>
+
+<div class="card" id="card-form">
+    <h2><%= e.id ? 'Edit card' : 'Add a card' %></h2>
+    <p class="cc-note">Only the last 4 digits are kept. Never enter the full card number, the security code (CVV), the expiry date or the PIN.</p>
+    <form method="post" action="/cards" class="cc-form">
+        <% if (e.id) { %><input type="hidden" name="id" value="<%= e.id %>"><% } %>
+        <div class="form-grid">
+            <div class="form-group"><label for="cc-name">Card name</label><input id="cc-name" type="text" name="name" required maxlength="80" placeholder="e.g. Sapphire Preferred" value="<%= v('name') %>"></div>
+            <div class="form-group"><label for="cc-issuer">Issuer</label><input id="cc-issuer" type="text" name="issuer" maxlength="80" placeholder="e.g. Chase" value="<%= v('issuer') %>"></div>
+            <div class="form-group"><label for="cc-network">Network</label>
+                <select id="cc-network" name="network"><option value="">—</option>
+                <% networks.forEach(function (n) { %><option value="<%= n %>" <%= v('network') === n ? 'selected' : '' %>><%= n %></option><% }) %></select></div>
+            <div class="form-group"><label for="cc-last4">Last 4 digits</label><input id="cc-last4" type="text" name="last4" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="1234" value="<%= v('last4') %>"></div>
+            <div class="form-group"><label for="cc-bal">Balance ($)</label><input id="cc-bal" type="number" step="0.01" min="0" name="balance" value="<%= v('balance') %>"></div>
+            <div class="form-group"><label for="cc-limit">Credit limit ($)</label><input id="cc-limit" type="number" step="0.01" min="0" name="credit_limit" value="<%= v('credit_limit') %>"></div>
+            <div class="form-group"><label for="cc-apr">Purchase APR (%)</label><input id="cc-apr" type="number" step="0.01" min="0" max="100" name="interest_rate" value="<%= v('interest_rate') %>"></div>
+            <div class="form-group"><label for="cc-cash">Cash advance APR (%)</label><input id="cc-cash" type="number" step="0.01" min="0" max="100" name="cash_advance_apr" value="<%= v('cash_advance_apr') %>"></div>
+            <div class="form-group"><label for="cc-bt">Balance transfer APR (%)</label><input id="cc-bt" type="number" step="0.01" min="0" max="100" name="balance_transfer_apr" value="<%= v('balance_transfer_apr') %>"></div>
+            <div class="form-group"><label for="cc-promo">Promo APR (%)</label><input id="cc-promo" type="number" step="0.01" min="0" max="100" name="promo_apr" value="<%= v('promo_apr') %>"></div>
+            <div class="form-group"><label for="cc-promo-end">Promo ends</label><input id="cc-promo-end" type="date" name="promo_ends" value="<%= dateVal('promo_ends') %>"></div>
+            <div class="form-group"><label for="cc-min">Minimum payment ($)</label><input id="cc-min" type="number" step="0.01" min="0" name="minimum_payment" value="<%= v('minimum_payment') %>"></div>
+            <div class="form-group"><label for="cc-due">Payment due day (1–31)</label><input id="cc-due" type="number" min="1" max="31" name="due_day" value="<%= v('due_day') %>"></div>
+            <div class="form-group"><label for="cc-stmt">Statement day (1–31)</label><input id="cc-stmt" type="number" min="1" max="31" name="statement_day" value="<%= v('statement_day') %>"></div>
+            <div class="form-group"><label for="cc-grace">Grace days</label><input id="cc-grace" type="number" min="0" max="90" name="grace_days" value="<%= v('grace_days') %>"></div>
+            <div class="form-group"><label for="cc-fee">Annual fee ($)</label><input id="cc-fee" type="number" step="0.01" min="0" name="annual_fee" value="<%= v('annual_fee') %>"></div>
+            <div class="form-group"><label for="cc-fee-m">Annual fee month (1–12)</label><input id="cc-fee-m" type="number" min="1" max="12" name="annual_fee_month" value="<%= v('annual_fee_month') %>"></div>
+            <div class="form-group"><label for="cc-opened">Opened</label><input id="cc-opened" type="date" name="opened" value="<%= dateVal('opened') %>"></div>
+        </div>
+        <div class="form-group"><label for="cc-rewards">Rewards</label><input id="cc-rewards" type="text" name="rewards" maxlength="500" placeholder="e.g. 3% dining, 1% everything else" value="<%= v('rewards') %>"></div>
+        <div class="form-group"><label for="cc-notes">Notes</label><textarea id="cc-notes" name="notes" rows="3" maxlength="1000"><%= v('notes') %></textarea></div>
+        <div class="cc-actions">
+            <button type="submit"><%= e.id ? 'Save changes' : 'Add card' %></button>
+            <% if (e.id) { %><a class="btn" href="/cards">Cancel</a><% } %>
+        </div>
+    </form>
+</div>
+</div></body></html>

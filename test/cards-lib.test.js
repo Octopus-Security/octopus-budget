@@ -65,7 +65,7 @@ test('sort by APR and summary', () => {
     { name: 'A', balance: 100, credit_limit: 1000, interest_rate: 27 },
     { name: 'N', balance: 0 },
   ];
-  assert.deepStrictEqual(c.sortByApr(cards, T).map(x => x.name), ['A', 'B', 'N']);
+  assert.deepStrictEqual(c.sortByApr(cards).map(x => x.name), ['A', 'B', 'N']);
   const s = c.summarize(cards, T);
   assert.strictEqual(s.totalBalance, 200);
   assert.strictEqual(s.totalLimit, 2000);
