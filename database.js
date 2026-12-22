@@ -174,7 +174,25 @@ function buildInstance(storage) {
         notes: {
             type: DataTypes.TEXT,
             allowNull: true
-        }
+        },
+        // Credit-card fields: all nullable, a card is a Debt with kind='card'.
+        // interest_rate stays the purchase APR. NEVER a full number, CVV, expiry
+        // or PIN: last4 only (the route refuses anything else; see lib/cards.js).
+        // Existing databases get these through ensureCardColumns() below.
+        kind:                 { type: DataTypes.STRING,   allowNull: true },
+        issuer:               { type: DataTypes.STRING,   allowNull: true },
+        network:              { type: DataTypes.STRING,   allowNull: true },
+        last4:                { type: DataTypes.STRING,   allowNull: true },
+        cash_advance_apr:     { type: DataTypes.FLOAT,    allowNull: true },
+        balance_transfer_apr: { type: DataTypes.FLOAT,    allowNull: true },
+        promo_apr:            { type: DataTypes.FLOAT,    allowNull: true },
+        promo_ends:           { type: DataTypes.DATEONLY, allowNull: true },
+        annual_fee:           { type: DataTypes.FLOAT,    allowNull: true },
+        annual_fee_month:     { type: DataTypes.INTEGER,  allowNull: true },
+        statement_day:        { type: DataTypes.INTEGER,  allowNull: true },
+        grace_days:           { type: DataTypes.INTEGER,  allowNull: true },
+        rewards:              { type: DataTypes.TEXT,     allowNull: true },
+        opened:               { type: DataTypes.DATEONLY, allowNull: true }
     });
 
     // Affirm / Klarna / BNPL installment plans
@@ -351,7 +369,32 @@ const ensureIndexes = async (sequelize) => {
     for (const sql of INDEXES) await sequelize.query(sql);
 };
 
+// Additive, idempotent: ADD COLUMN only for columns the Debts table does not
+// have yet (read from PRAGMA table_info), so a rerun changes nothing. Never
+// drops, resets or rebuilds. A table that does not exist yet is skipped: sync()
+// creates it with these columns already in the model.
+const CARD_COLUMNS = {
+    kind: 'VARCHAR(255)', issuer: 'VARCHAR(255)', network: 'VARCHAR(255)', last4: 'VARCHAR(255)',
+    cash_advance_apr: 'FLOAT', balance_transfer_apr: 'FLOAT', promo_apr: 'FLOAT', promo_ends: 'DATE',
+    annual_fee: 'FLOAT', annual_fee_month: 'INTEGER', statement_day: 'INTEGER', grace_days: 'INTEGER',
+    rewards: 'TEXT', opened: 'DATE',
+};
+const ensureCardColumns = async (sequelize) => {
+    const [rows] = await sequelize.query('PRAGMA table_info(`Debts`)');
+    if (!rows.length) return [];
+    const have = new Set(rows.map(r => r.name));
+    const added = [];
+    for (const [col, type] of Object.entries(CARD_COLUMNS)) {
+        if (have.has(col)) continue;
+        await sequelize.query(`ALTER TABLE \`Debts\` ADD COLUMN \`${col}\` ${type}`);
+        added.push(col);
+    }
+    return added;
+};
+
 module.exports = getDatabase;
+module.exports.ensureCardColumns = ensureCardColumns;
+module.exports.CARD_COLUMNS = CARD_COLUMNS;
 module.exports.ensureIndexes = ensureIndexes;
 module.exports.INDEXES = INDEXES;
 module.exports._cacheSize = () => cache.size;

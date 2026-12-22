@@ -174,6 +174,7 @@ async function ensureUserDb(username) {
     if (!p) {
         p = (async () => {
             const { sequelize } = getDatabase(username);
+            await getDatabase.ensureCardColumns(sequelize); // additive, before sync sees the model
             await sequelize.sync({ alter: true });
             await getDatabase.ensureIndexes(sequelize);
             _seededUsers.add(username);
