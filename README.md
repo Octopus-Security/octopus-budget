@@ -84,10 +84,24 @@ There is no dev-mode login or bypass.
   `schedule.js`, `payday.js`, `bills.js`, `debt.js`, `plan.js`, `dates.js` are pure logic).
 - `views/*.ejs`: server-rendered pages (`index.ejs` is the dashboard, ~840 lines of cards); `views/partials/`.
 - `public/`: `theme.css` (the only stylesheet), `confirm-actions.js`, `favicon.svg`.
+- `lib/cards.js` (pure card maths and the full-number guard, `test/cards-lib.test.js`), `lib/cards-routes.js`
+  (`/cards` and `/api/cards`; `views/cards.ejs`; styles `.cc-*` in `theme.css`). A credit card is a `Debt` row with
+  `kind='card'`, so it still feeds net worth and the debt planner. `database.js` `ensureCardColumns()` adds its
+  nullable columns to existing databases (PRAGMA-checked `ADD COLUMN`, safe to rerun).
 - `lib/safeguards.js`, `lib/same-site-guard.js`, `appAccess.js`, `kitDialog.js`, `build.js`: security headers,
   cross-site POST refusal, the app access gate, themed dialogs, build stamp and versioned asset URLs.
 - `api/`: legacy mobile REST scaffold, not mounted by `index.js`; the live `/api/*` routes are in `index.js`.
 - `test/*.test.js`: `node:test` suites. `CLAUDE.md` and `ROADMAP.md` hold working notes and the backlog.
+
+## Routes
+
+Everything else is listed in the Map above (`index.js`, `planner/routes.js`). The credit card routes:
+
+- `GET /cards` (`requireLogin`): summary plus one block per card, highest purchase APR first; `?edit=<id>` fills the form.
+- `POST /cards`: add or update (a hidden `id`, or the same name, updates). Refuses a full card number in
+  name/issuer/notes/rewards, and `last4` that is not exactly 4 digits.
+- `POST /cards/:id/delete`: removes a `kind='card'` row only (POST, so another site cannot trigger it).
+- `GET /api/cards` (`authenticateJWT`): `{ cards, summary }`.
 
 ## Adding things
 
@@ -106,6 +120,9 @@ There is no dev-mode login or bypass.
   (once per user per process). On SQLite that rebuilds a table, so back up the data volume before shipping a
   column, keep new columns nullable or defaulted, never drop one, and never use `sync({ force: true })`. An
   index goes in `INDEXES` in `database.js` (`CREATE INDEX IF NOT EXISTS`).
+- **A card field.** Add the column to the Debt model and to `CARD_COLUMNS` in `database.js` (so existing databases
+  get it), parse it in `parseCard` in `lib/cards-routes.js`, show it in `views/cards.ejs`. Tests:
+  `test/cards-migration.test.js` and `test/cards-routes.test.js`. Never add a field for a full number, CVV, expiry or PIN.
 - **A page.** Add `views/x.ejs` and a `requireLogin` route; link `/theme.css` through the `asset()` helper so
   a style change is not hidden by caching (`test/asset-stamps.test.js`). No native `alert/confirm/prompt`
   (`test/no-native-dialogs.test.js`).
