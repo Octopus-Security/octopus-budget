@@ -2,6 +2,96 @@
 
 A simple budget tracking application with subscription, account, income, and debt management.
 
+## Using it
+
+Open the app from the hub. You start on the **Dashboard**.
+
+1. **Log something you spent**
+   1. Tap **Dashboard**.
+   2. Scroll to **Transactions**, then to **Log Transaction**.
+   3. Type what it was in **Description**.
+   4. Type the money in **Amount**. A normal number means you spent it. **Warning:** put a minus sign in front only for a refund.
+   5. Type a **Category** if you want one, for example Groceries.
+   6. Check the **Date**.
+   7. Tap **Log Transaction**. It worked when the line shows under **Transactions**.
+
+2. **Fix or remove a transaction**
+   1. Tap **Dashboard**.
+   2. Find the line under **Transactions**.
+   3. Tap **Edit** on that line.
+   4. Change what is wrong.
+   5. Tap **Update Transaction**.
+   6. To remove the line, tap **Delete** on it.
+   7. Tap **Delete** again when the app asks.
+
+3. **See how this month is going**
+   1. Tap **Dashboard**.
+   2. Read **This Month's Spend** at the top. It shows the total and how many transactions there are.
+   3. Read **Monthly Income**, **Total in Accounts**, **Total Debt** and **Subscription Total** beside it.
+   4. Look at **Upcoming Payments** for what is due in the next 60 days. It shows only when something is due.
+   5. Tap **Trends** to see the charts over time, such as **Net Worth** and **Monthly Spending**.
+
+4. **Add a subscription**
+   1. Tap **Dashboard**.
+   2. Find **Add Subscription**.
+   3. Type the **Name**.
+   4. Type the **Amount**.
+   5. Pick the **Frequency**: **Daily**, **Weekly**, **Monthly** or **Yearly**.
+   6. Tap **Add Subscription**. It worked when it shows under **Subscriptions**.
+
+5. **Set your income and account balances**
+   1. Tap **Dashboard**.
+   2. Under **Add/Update Income**, type the **Amount**.
+   3. Pick the **Frequency**.
+   4. Tap **Add/Update**. **Warning:** there is one income figure here, so this replaces the old one.
+   5. Under **Add/Update Account**, type the account **Name**.
+   6. Type its **Balance**.
+   7. Tap **Add/Update**. Using the same name again changes that account's balance.
+
+6. **Add or update a debt**
+   1. Tap **Dashboard**.
+   2. Under **Add/Update Debt**, type the **Debt Name**. Use exactly the same name to update a debt you already have.
+   3. Type the **Current Balance**.
+   4. If you know them, type the **Credit Limit**, **Min Payment** and **Due Day**.
+   5. Tap **Add/Update**. It worked when the debt shows under **Debts**.
+
+7. **Track a pay-later plan**
+   1. Tap **Dashboard**.
+   2. Find **Installment Plans**, then **Add Plan**.
+   3. Type a **Name** and pick the **Provider**.
+   4. Type the **Total Amount** and the **Payment Amount**.
+   5. Type the number of **Payments Remaining**.
+   6. Pick the **Frequency** and the **Next Due Date**.
+   7. Tap **Add Plan**.
+   8. Each time you make a payment, tap **Paid** on that plan.
+   9. Tap **Mark paid** when the app asks. The due date moves to the next one.
+
+8. **Add a credit card**
+   1. Tap **Cards**.
+   2. Under **Add a card**, type the **Card name**.
+   3. Type the **Balance**, **Credit limit** and **Purchase APR**.
+   4. Type the **Payment due day**. **Warning:** only ever type the last 4 digits of the card, never the full number.
+   5. Tap **Add card**. It worked when the card appears on the page.
+
+9. **Add your paychecks**
+   1. Tap **Cards**.
+   2. Tap **Paychecks** at the top.
+   3. Find **Add an income source**.
+   4. Type the **Name** and the **Estimated amount per check**.
+   5. Pick the **Schedule**.
+   6. Fill in the payday date or day of the month that goes with that schedule.
+   7. Tap **Add**.
+   8. When a **Payday check-in** box appears, type what you were really paid.
+   9. Tap **Confirm**.
+
+10. **See your check-to-check plan**
+    1. Tap **Cards**.
+    2. Tap **Paycheck Plan** at the top. If it says there are no paydays yet, add an income source on the **Paychecks** page first.
+    3. Read **Check to check** to see what each paycheck has to cover.
+    4. Under **Debt planner**, pick a **Strategy**: **Avalanche** pays the highest interest first, **Snowball** pays the smallest balance first.
+    5. Type the **Cushion per check** you want to keep back.
+    6. Tap **Save**.
+
 ## Features
 
 - 📊 Track subscriptions (daily, weekly, monthly, yearly)
