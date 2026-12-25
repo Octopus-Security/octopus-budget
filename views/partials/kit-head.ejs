@@ -1,0 +1,7 @@
+<%# The suite look: the theme boot first (the suite's saved light/dark choice applies before first paint), then
+    the kit's tokens and the Budget accent (data-app="budget" on <html>). The app's own CSS comes after and uses
+    the --o-* tokens directly; there is no alias sheet because the old CSS had no variables to alias. %>
+<%- typeof themeBoot !== 'undefined' ? themeBoot : '' %>
+<% var kc = typeof kitCss === 'function' ? kitCss : function (p) { return '/kit' + p; }; %>
+<link rel="stylesheet" href="<%= kc('/tokens/tokens.css') %>">
+<link rel="stylesheet" href="<%= kc('/tokens/accents.css') %>">

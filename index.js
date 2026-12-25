@@ -83,6 +83,17 @@ const { BUILD, STARTED_AT, asset } = require('./build');
 // module load — which is not a broken page, it is a container that never
 // starts. That is exactly what shipped, and budget 502'd until it was fixed.
 app.locals.asset = asset;
+// The suite look: the kit's CSS (tokens/ and ui/) from the installed package at /kit, before any login gate,
+// plus the inline theme boot so the suite's saved light/dark choice applies before first paint. Without the
+// kit the app still runs, unthemed.
+app.locals.kitCss = p => '/kit' + p;
+app.locals.themeBoot = '';
+try {
+    const kitStatic = require('octopus-kit/server').kitAssets();
+    app.use('/kit', kitStatic);
+    app.locals.kitCss = kitStatic.url;
+    app.locals.themeBoot = require('octopus-kit/tokens/theme-boot.cjs').inlineTag();
+} catch { /* kit missing: unthemed but working */ }
 require('./kitDialog').mountKitDialog(app); // themed dialogs, before any auth gate
 
 app.get('/health', (req, res) => res.json({ status: 'ok', service: 'octopus-budget' }));

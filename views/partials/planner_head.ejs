@@ -1,23 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-app="budget">
 <head>
     <meta charset="UTF-8">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title><%= title %></title>
+    <%- include('kit-head') %>
     <link rel="stylesheet" href="<%= asset('/theme.css') %>">
     <%- typeof kitDialogHead !== 'undefined' ? kitDialogHead : '' %>
     <script src="<%= asset('/confirm-actions.js') %>" defer></script>
     <style>
-        .pl-banner { background:#2a2410; border:2px solid #f0c060; border-radius:8px; padding:16px 20px; margin-bottom:20px; }
-        .pl-banner h2 { color:#f0c060; margin-bottom:10px; }
+        .pl-banner { background:color-mix(in srgb, var(--o-warn) 7%, var(--o-surface)); border:2px solid var(--o-warn); border-radius:8px; padding:16px 20px; margin-bottom:20px; }
+        .pl-banner h2 { color:var(--o-warn); margin-bottom:10px; }
         .pl-banner form { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:8px 0; }
         .pl-banner input[type=number] { width:140px; }
-        .pl-period { border-left:4px solid #2ecc71; }
-        .pl-period.bad { border-left-color:#ff7878; }
-        .pl-period.current { background:#101a14; }
-        .pl-flag { color:#ff7878; font-weight:600; }
-        .pl-ok { color:#5df59a; } .pl-dim { color:#777; font-size:0.85rem; }
+        .pl-period { border-left:4px solid var(--o-accent); }
+        .pl-period.bad { border-left-color:var(--o-danger); }
+        .pl-period.current { background:color-mix(in srgb, var(--o-success) 5%, var(--o-surface)); }
+        .pl-flag { color:var(--o-danger); font-weight:600; }
+        .pl-ok { color:var(--o-success); } .pl-dim { color:var(--o-dim); font-size:0.85rem; }
         .pl-row { display:flex; justify-content:space-between; gap:12px; padding:4px 0; }
         .pl-inline { display:flex; gap:8px; flex-wrap:wrap; align-items:end; }
         .pl-inline .form-group { margin-bottom:0; }

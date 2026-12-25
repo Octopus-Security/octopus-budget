@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-app="budget">
 <head>
     <meta charset="UTF-8">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title><%= title %></title>
+    <%- include('partials/kit-head') %>
     <link rel="stylesheet" href="<%= asset('/theme.css') %>">
     <%- typeof kitDialogHead !== 'undefined' ? kitDialogHead : '' %>
     <script src="<%= asset('/confirm-actions.js') %>" defer></script>
@@ -24,7 +25,7 @@
     <div class="container">
         <div class="card">
             <h2>Account Settings</h2>
-            <p style="margin-bottom: 20px; color: #888;">Logged in as: <strong><%= user.username %></strong></p>
+            <p style="margin-bottom: 20px; color: var(--o-dim);">Logged in as: <strong><%= user.username %></strong></p>
             
             <% if (error) { %>
                 <div class="error"><%= error %></div>
@@ -53,7 +54,7 @@
 
         <div class="card danger-zone">
             <h3>Your data</h3>
-            <p style="margin-bottom: 15px; color: #666;">Download a copy of your budget data, or delete all of it. Both are on your Octopus account page.</p>
+            <p style="margin-bottom: 15px; color: var(--o-dim);">Download a copy of your budget data, or delete all of it. Both are on your Octopus account page.</p>
             <a class="btn-danger" style="display:inline-block;text-decoration:none" href="<%= accountDataUrl %>">Download or delete my data</a>
         </div>
     </div>

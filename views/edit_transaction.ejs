@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-app="budget">
 <head>
     <meta charset="UTF-8">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title><%= title %></title>
+    <%- include('partials/kit-head') %>
     <link rel="stylesheet" href="<%= asset('/theme.css') %>">
     <%- typeof kitDialogHead !== 'undefined' ? kitDialogHead : '' %>
 </head>
@@ -30,11 +31,11 @@
                     <input type="text" name="description" value="<%= transaction.description %>" required>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label>Amount <span style="color:#666;font-size:11px;">positive = expense, negative = refund</span></label>
+                    <label>Amount <span style="color:var(--o-dim);font-size:11px;">positive = expense, negative = refund</span></label>
                     <input type="number" step="0.01" name="amount" value="<%= transaction.amount %>" required>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label>Category <span style="color:#666;font-size:11px;">(optional)</span></label>
+                    <label>Category <span style="color:var(--o-dim);font-size:11px;">(optional)</span></label>
                     <input type="text" name="category" value="<%= transaction.category || '' %>" placeholder="e.g. Groceries">
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
@@ -42,19 +43,19 @@
                     <input type="date" name="date" value="<%= transaction.date %>" required>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label>Provider <span style="color:#666;font-size:11px;">(optional — if BNPL)</span></label>
+                    <label>Provider <span style="color:var(--o-dim);font-size:11px;">(optional — if BNPL)</span></label>
                     <input type="text" name="provider" value="<%= transaction.provider || '' %>" list="edit-providers" placeholder="e.g. Affirm">
                     <datalist id="edit-providers">
                         <% providers.forEach(p => { %><option value="<%= p.name %>"><% }) %>
                     </datalist>
                 </div>
                 <div class="form-group" style="margin-bottom: 20px;">
-                    <label>Notes <span style="color:#666;font-size:11px;">(optional)</span></label>
+                    <label>Notes <span style="color:var(--o-dim);font-size:11px;">(optional)</span></label>
                     <textarea name="notes" rows="2" style="resize:vertical;"><%= transaction.notes || '' %></textarea>
                 </div>
                 <div style="display:flex;gap:10px;">
                     <button type="submit">Update Transaction</button>
-                    <a href="/" class="btn" style="background:#191919;color:#aaa;border-color:#252525;">Cancel</a>
+                    <a href="/" class="btn" style="background:var(--o-surface);color:var(--o-muted);border-color:var(--o-surface-3);">Cancel</a>
                 </div>
             </form>
         </div>

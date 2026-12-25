@@ -173,7 +173,7 @@ There is no dev-mode login or bypass.
 - `planner/`: the paycheck plan and debt planner (`routes.js` registers the pages; `models.js` its tables;
   `schedule.js`, `payday.js`, `bills.js`, `debt.js`, `plan.js`, `dates.js` are pure logic).
 - `views/*.ejs`: server-rendered pages (`index.ejs` is the dashboard, ~840 lines of cards); `views/partials/`.
-- `public/`: `theme.css` (the only stylesheet), `confirm-actions.js`, `favicon.svg`.
+- `public/`: `theme.css` (the only stylesheet; colours are `--o-*` kit tokens, linked after `views/partials/kit-head.ejs`, which boots the theme and loads the kit's tokens and the `data-app="budget"` accent from `/kit`), `confirm-actions.js`, `favicon.svg`. Brand green is `--o-accent`; money in, saved and ok are `--o-success`.
 - `lib/cards.js` (pure card maths and the full-number guard, `test/cards-lib.test.js`), `lib/cards-routes.js`
   (`/cards` and `/api/cards`; `views/cards.ejs`; styles `.cc-*` in `theme.css`). A credit card is a `Debt` row with
   `kind='card'`, so it still feeds net worth and the debt planner. `database.js` `ensureCardColumns()` adds its
@@ -213,7 +213,7 @@ Everything else is listed in the Map above (`index.js`, `planner/routes.js`). Th
 - **A card field.** Add the column to the Debt model and to `CARD_COLUMNS` in `database.js` (so existing databases
   get it), parse it in `parseCard` in `lib/cards-routes.js`, show it in `views/cards.ejs`. Tests:
   `test/cards-migration.test.js` and `test/cards-routes.test.js`. Never add a field for a full number, CVV, expiry or PIN.
-- **A page.** Add `views/x.ejs` and a `requireLogin` route; link `/theme.css` through the `asset()` helper so
+- **A page.** Add `views/x.ejs` (with `<html lang="en" data-app="budget">` and `include('partials/kit-head')` before the stylesheet) and a `requireLogin` route; link `/theme.css` through the `asset()` helper so
   a style change is not hidden by caching (`test/asset-stamps.test.js`). No native `alert/confirm/prompt`
   (`test/no-native-dialogs.test.js`).
 - **An env var.** Read it in code, then pass it in `docker-compose.yml`; `test/env-wiring.test.js` fails if code

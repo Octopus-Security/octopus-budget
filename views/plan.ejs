@@ -2,7 +2,7 @@
 <%- include('partials/payday_prompt', { pending: plan.pending, next: 'plan' }) %>
 
 <% if (!plan.hasIncome || !plan.periods.length) { %>
-<div class="card"><div class="empty-state">No paydays to plan with yet. <a href="/paychecks" style="color:#2ecc71">Add an income source and its schedule</a>.</div></div>
+<div class="card"><div class="empty-state">No paydays to plan with yet. <a href="/paychecks" style="color:var(--o-accent)">Add an income source and its schedule</a>.</div></div>
 <% } else { %>
 
 <% if (plan.shortfalls.length) { %>
@@ -33,7 +33,7 @@
         <% p.reserves.forEach(function (b) { %>
         <div class="pl-row"><span class="pl-dim">Set aside for <%= b.name %> (no due date set)</span><span class="pl-dim">-<%= fmt(b.amount) %></span></div>
         <% }) %>
-        <div class="pl-row" style="border-top:1px solid #222;margin-top:6px;padding-top:8px;"><strong>Available after bills</strong>
+        <div class="pl-row" style="border-top:1px solid var(--o-surface-3);margin-top:6px;padding-top:8px;"><strong>Available after bills</strong>
             <strong class="<%= p.available < 0 ? 'pl-flag' : 'pl-ok' %>"><%= fmt(p.available) %></strong></div>
         <% if (plan.debts.length) { %>
             <% p.debt.lines.forEach(function (l) { %>
