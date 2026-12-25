@@ -15,7 +15,7 @@ const port = process.env.PORT || 3000;
 const getDatabase = require('./database');
 const { createAuthMiddleware, AuthClient } = require('@octopus-security/auth-client');
 const axios = require('axios');
-const { userData } = require('octopus-kit/server');
+const { userData, syncSafely } = require('octopus-kit/server');
 
 const auth = new AuthClient();
 const AUTH_URL = process.env.AUTH_SERVICE_URL || 'http://octopus-auth:3002';
@@ -175,11 +175,11 @@ async function verifyToken(token) {
     return p;
 }
 
-// sync({alter:true}) runs once per user per process: _seededUsers records a
+// The tables are brought up to date once per user per process: _seededUsers records a
 // finished one, _seeding makes concurrent first requests share one run (a
 // failed run is not remembered, so the next request retries).
-// NOTE: alter on SQLite rebuilds tables; the estate rule is to back the volume
-// up first. Behaviour deliberately unchanged here.
+// Never sync({ alter: true }): it dropped and refilled every table, and then allowed only one
+// paycheck per job (octopus-kit docs/server.md). syncSafely repairs a database that has that.
 async function ensureUserDb(username) {
     if (_seededUsers.has(username)) return;
     let p = _seeding.get(username);
@@ -187,7 +187,7 @@ async function ensureUserDb(username) {
         p = (async () => {
             const { sequelize } = getDatabase(username);
             await getDatabase.ensureCardColumns(sequelize); // additive, before sync sees the model
-            await sequelize.sync({ alter: true });
+            await syncSafely(sequelize);
             await getDatabase.ensureIndexes(sequelize);
             _seededUsers.add(username);
         })().finally(() => _seeding.delete(username));

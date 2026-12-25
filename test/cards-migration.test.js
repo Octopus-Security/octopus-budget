@@ -34,8 +34,8 @@ test('a fresh database (no Debts table yet) is skipped, then sync creates it wit
   try {
     const { sequelize } = getDatabase(u2);
     assert.deepStrictEqual(await getDatabase.ensureCardColumns(sequelize), []);
-    await sequelize.sync({ alter: true });
+    await require('octopus-kit/server').syncSafely(sequelize);
     assert.deepStrictEqual(await getDatabase.ensureCardColumns(sequelize), []);
-    await sequelize.sync({ alter: true });
+    await require('octopus-kit/server').syncSafely(sequelize);
   } finally { for (const s of ['', '-wal', '-shm']) fs.rmSync(f2 + s, { force: true }); }
 });

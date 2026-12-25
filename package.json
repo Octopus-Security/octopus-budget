@@ -16,7 +16,7 @@
     "body-parser": "^2.2.1",
     "connect-sqlite3": "^0.9.16",
     "ejs": "^3.1.10",
-    "octopus-kit": "https://codeload.github.com/Octopus-Security/octopus-kit/tar.gz/872475374cc077e77da14e9d4696d8390451ec42",
+    "octopus-kit": "https://codeload.github.com/Octopus-Security/octopus-kit/tar.gz/de8363387f4dcc6c7936930a12d56513f8ac023b",
     "express": "^5.2.1",
     "express-rate-limit": "^7.0.0",
     "express-session": "^1.18.2",
