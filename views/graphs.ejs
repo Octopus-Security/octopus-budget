@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-app="budget">
 <head>
     <meta charset="UTF-8">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title><%= title %></title>
+    <%- include('partials/kit-head') %>
     <link rel="stylesheet" href="<%= asset('/theme.css') %>">
     <%- typeof kitDialogHead !== 'undefined' ? kitDialogHead : '' %>
 </head>
@@ -24,7 +25,7 @@
 
     <div class="container">
         <h1 style="margin: 30px 0 8px;">📈 Trends</h1>
-        <p style="color:#888;margin-bottom:24px;">A daily snapshot is recorded every time you open the dashboard. The more you visit, the richer these graphs get.</p>
+        <p style="color:var(--o-dim);margin-bottom:24px;">A daily snapshot is recorded every time you open the dashboard. The more you visit, the richer these graphs get.</p>
 
         <% if (snapshots.length === 0) { %>
             <div class="card"><p class="empty-state">No history yet. Open the dashboard a few times over the coming days and your trends will appear here.</p></div>
@@ -56,10 +57,13 @@
             return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
         });
 
-        Chart.defaults.color = '#999';
-        Chart.defaults.borderColor = '#222';
+        // Chart chrome from the kit tokens on the page, so the charts follow light and dark (fallbacks: the old dark ones).
+        const cssTok = getComputedStyle(document.documentElement);
+        const tok = (n, d) => cssTok.getPropertyValue('--o-' + n).trim() || d;
+        Chart.defaults.color = tok('muted', '#999');
+        Chart.defaults.borderColor = tok('border', '#222');
         const money = { ticks: { callback: v => '$' + v.toLocaleString() } };
-        const baseOpts = (scales) => ({ responsive: true, plugins: { legend: { labels: { color: '#aaa' } } }, scales });
+        const baseOpts = (scales) => ({ responsive: true, plugins: { legend: { labels: { color: tok('text', '#aaa') } } }, scales });
 
         function line(id, datasets, scales) {
             new Chart(document.getElementById(id), { type: 'line', data: { labels, datasets }, options: baseOpts(scales) });
