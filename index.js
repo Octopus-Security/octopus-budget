@@ -15,6 +15,7 @@ const port = process.env.PORT || 3000;
 const getDatabase = require('./database');
 const { createAuthMiddleware, AuthClient } = require('@octopus-security/auth-client');
 const axios = require('axios');
+const { userData } = require('octopus-kit/server');
 
 const auth = new AuthClient();
 const AUTH_URL = process.env.AUTH_SERVICE_URL || 'http://octopus-auth:3002';
@@ -183,6 +184,13 @@ async function ensureUserDb(username) {
     }
     return p;
 }
+
+// Export / delete my data. Before the login check: auth calls it with a one-time ticket.
+app.locals.accountDataUrl = `${process.env.AUTH_PUBLIC_URL || 'https://auth.octopustechnology.net'}/account#data`;
+app.post('/api/user-data', userData({
+    slug: 'budget', authUrl: AUTH_URL,
+    ...require('./lib/user-data')({ getDatabase, ensure: ensureUserDb, forget: name => _seededUsers.delete(name) }),
+}));
 
 app.use(async (req, res, next) => {
     const token = parseCookies(req)[SSO_COOKIE];
@@ -742,15 +750,6 @@ app.post('/settings/change-password', requireLogin, async (req, res) => {
     } catch (err) {
         return render(err.response?.data?.error || 'Failed to change password', null);
     }
-});
-
-app.post('/settings/delete-account', requireLogin, async (req, res) => {
-    // The account lives in octopus-auth (shared across all apps), so per-app
-    // deletion is disabled — it would orphan the auth account.
-    res.render('settings', {
-        title: 'Account Settings', user: req.user,
-        error: 'Account deletion is managed centrally — contact the admin.', success: null,
-    });
 });
 
 // API Subscription Routes

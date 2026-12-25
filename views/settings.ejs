@@ -52,15 +52,9 @@
         </div>
 
         <div class="card danger-zone">
-            <h3>⚠️ Danger Zone</h3>
-            <p style="margin-bottom: 15px; color: #666;">This action cannot be undone. All your data will be permanently deleted.</p>
-            <form method="POST" action="/settings/delete-account" data-confirm="Are you sure you want to delete your account? This cannot be undone!" data-confirm-title="Delete account?" data-confirm-label="Delete account">
-                <div class="form-group">
-                    <label>Enter your password to confirm</label>
-                    <input type="password" name="password" required>
-                </div>
-                <button type="submit" class="btn-danger">Delete My Account</button>
-            </form>
+            <h3>Your data</h3>
+            <p style="margin-bottom: 15px; color: #666;">Download a copy of your budget data, or delete all of it. Both are on your Octopus account page.</p>
+            <a class="btn-danger" style="display:inline-block;text-decoration:none" href="<%= accountDataUrl %>">Download or delete my data</a>
         </div>
     </div>
 </body>

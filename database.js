@@ -1,5 +1,6 @@
 const { Sequelize, DataTypes } = require('sequelize');
 const path = require('path');
+const fs = require('fs');
 
 // User data is now handled by octopus-auth service
 // This file only handles budget-specific data models
@@ -354,6 +355,20 @@ const getDatabase = (username) => {
         closeLater(evicted);
     }
     return db;
+};
+
+getDatabase.storageOf = (username) => resolveStorage(username).storage;
+
+// Delete my data: closes this person's handle and removes their file, with SQLite's side files.
+// True when there was a file.
+getDatabase.remove = async (username) => {
+    const { name, storage } = resolveStorage(username);
+    const open = cache.get(name);
+    cache.delete(name);
+    if (open) await open.sequelize.close().catch(() => {}); // already closed is fine
+    const had = fs.existsSync(storage);
+    for (const suffix of ['', '-wal', '-shm', '-journal']) fs.rmSync(storage + suffix, { force: true });
+    return had;
 };
 
 // Idempotent: CREATE INDEX IF NOT EXISTS, so it is safe on every start and on
