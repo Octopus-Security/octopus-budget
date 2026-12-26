@@ -31,11 +31,11 @@
                     <input type="text" name="description" value="<%= transaction.description %>" required>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label>Amount <span style="color:var(--o-dim);font-size:11px;">positive = expense, negative = refund</span></label>
+                    <label>Amount <span style="color:var(--o-dim);font-size:0.6875rem;">positive = expense, negative = refund</span></label>
                     <input type="number" step="0.01" name="amount" value="<%= transaction.amount %>" required>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label>Category <span style="color:var(--o-dim);font-size:11px;">(optional)</span></label>
+                    <label>Category <span style="color:var(--o-dim);font-size:0.6875rem;">(optional)</span></label>
                     <input type="text" name="category" value="<%= transaction.category || '' %>" placeholder="e.g. Groceries">
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
@@ -43,14 +43,14 @@
                     <input type="date" name="date" value="<%= transaction.date %>" required>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label>Provider <span style="color:var(--o-dim);font-size:11px;">(optional — if BNPL)</span></label>
+                    <label>Provider <span style="color:var(--o-dim);font-size:0.6875rem;">(optional — if BNPL)</span></label>
                     <input type="text" name="provider" value="<%= transaction.provider || '' %>" list="edit-providers" placeholder="e.g. Affirm">
                     <datalist id="edit-providers">
                         <% providers.forEach(p => { %><option value="<%= p.name %>"><% }) %>
                     </datalist>
                 </div>
                 <div class="form-group" style="margin-bottom: 20px;">
-                    <label>Notes <span style="color:var(--o-dim);font-size:11px;">(optional)</span></label>
+                    <label>Notes <span style="color:var(--o-dim);font-size:0.6875rem;">(optional)</span></label>
                     <textarea name="notes" rows="2" style="resize:vertical;"><%= transaction.notes || '' %></textarea>
                 </div>
                 <div style="display:flex;gap:10px;">

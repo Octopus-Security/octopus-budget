@@ -36,12 +36,12 @@
         </div>
         <div style="flex:1;display:flex;flex-direction:column;padding:10px;gap:8px;min-height:0;">
             <div style="background:var(--o-bg);border-radius:8px;padding:14px 12px;display:flex;flex-direction:column;justify-content:flex-end;min-height:90px;flex-shrink:0;">
-                <div id="calcExpr" style="font-size:12px;color:var(--o-dim);min-height:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right;"></div>
-                <div id="calcValue" style="font-size:34px;font-weight:300;color:var(--o-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right;line-height:1.1;">0</div>
+                <div id="calcExpr" style="font-size:0.75rem;color:var(--o-dim);min-height:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right;"></div>
+                <div id="calcValue" style="font-size:2.125rem;font-weight:300;color:var(--o-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right;line-height:1.1;">0</div>
             </div>
             <div style="display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,1fr);gap:7px;flex:1;min-height:0;">
                 <button class="calc-btn calc-fn" onclick="calcClear()">C</button>
-                <button class="calc-btn calc-fn" onclick="calcBackspace()" style="font-size:16px;">⌫</button>
+                <button class="calc-btn calc-fn" onclick="calcBackspace()" style="font-size:max(16px, 1rem);">⌫</button>
                 <button class="calc-btn calc-fn" onclick="calcPercent()">%</button>
                 <button class="calc-btn calc-op" onclick="calcOperator('÷')">÷</button>
                 <button class="calc-btn" onclick="calcDigit('7')">7</button>
@@ -84,8 +84,8 @@
         <div id="scratchpadType" class="scratchpad-body" style="flex:1; display:flex; flex-direction:column; min-height:0; overflow:hidden;">
             <textarea id="scratchText" placeholder="Type calculations or notes here…&#10;&#10;e.g.&#10;Paycheck: 1200&#10;Rent: -850&#10;CC min: -45&#10;Affirm: -37.50&#10;Remaining: 267.50"></textarea>
             <div class="draw-toolbar">
-                <span style="font-size:11px;color:var(--o-dim);flex:1;">Saved automatically</span>
-                <button onclick="clearNotes()" style="font-size:11px;padding:4px 8px;">Clear</button>
+                <span style="font-size:0.6875rem;color:var(--o-dim);flex:1;">Saved automatically</span>
+                <button onclick="clearNotes()" style="font-size:0.6875rem;padding:4px 8px;">Clear</button>
             </div>
         </div>
         <div id="scratchpadDraw" class="scratchpad-body" style="display:none; flex:1; flex-direction:column; min-height:0; overflow:hidden;">
@@ -96,7 +96,7 @@
                 <button onclick="setDrawColor('#ff7878')" style="background:var(--o-danger);width:22px;height:22px;border-radius:50%;border:2px solid var(--o-surface-3);padding:0;"></button>
                 <button onclick="setDrawColor('#f0c060')" style="background:var(--o-warn);width:22px;height:22px;border-radius:50%;border:2px solid var(--o-surface-3);padding:0;"></button>
                 <input type="range" id="brushSize" min="2" max="24" value="4" style="width:70px;">
-                <button onclick="clearCanvas()" style="font-size:11px;padding:4px 8px;">Clear</button>
+                <button onclick="clearCanvas()" style="font-size:0.6875rem;padding:4px 8px;">Clear</button>
             </div>
         </div>
     </div>
@@ -310,12 +310,12 @@
                     <h2>📊 Credit Scores</h2>
                     <div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:16px;">
                         <div style="flex:1;min-width:110px;text-align:center;">
-                            <div style="font-size:12px;color:var(--o-dim);text-transform:uppercase;letter-spacing:0.05em;">TransUnion</div>
-                            <div style="font-size:34px;font-weight:bold;color:<%= scoreColor(scores.transunion) %>;"><%= scores.transunion || '—' %></div>
+                            <div style="font-size:0.75rem;color:var(--o-dim);text-transform:uppercase;letter-spacing:0.05em;">TransUnion</div>
+                            <div style="font-size:2.125rem;font-weight:bold;color:<%= scoreColor(scores.transunion) %>;"><%= scores.transunion || '—' %></div>
                         </div>
                         <div style="flex:1;min-width:110px;text-align:center;">
-                            <div style="font-size:12px;color:var(--o-dim);text-transform:uppercase;letter-spacing:0.05em;">Equifax</div>
-                            <div style="font-size:34px;font-weight:bold;color:<%= scoreColor(scores.equifax) %>;"><%= scores.equifax || '—' %></div>
+                            <div style="font-size:0.75rem;color:var(--o-dim);text-transform:uppercase;letter-spacing:0.05em;">Equifax</div>
+                            <div style="font-size:2.125rem;font-weight:bold;color:<%= scoreColor(scores.equifax) %>;"><%= scores.equifax || '—' %></div>
                         </div>
                     </div>
                     <form action="/credit-scores" method="post">
@@ -367,7 +367,7 @@
                                         <div style="margin-top:4px;background:var(--o-surface-2);border-radius:3px;height:5px;width:80px;overflow:hidden;">
                                             <div style="height:100%;width:<%= util.toFixed(0) %>%;background:<%= util > 80 ? 'var(--o-danger)' : util > 50 ? 'var(--o-warn)' : 'var(--o-accent)' %>;border-radius:3px;"></div>
                                         </div>
-                                        <span style="font-size:11px;color:var(--o-dim);"><%= util.toFixed(0) %>% used</span>
+                                        <span style="font-size:0.6875rem;color:var(--o-dim);"><%= util.toFixed(0) %>% used</span>
                                     <% } else { %>
                                         <span style="color:var(--o-dim);">—</span>
                                     <% } %>
@@ -393,15 +393,15 @@
                                 <input type="number" step="0.01" name="amount" placeholder="0.00" required>
                             </div>
                             <div class="form-group">
-                                <label>Credit Limit <span style="color:var(--o-dim);font-size:11px;">(optional)</span></label>
+                                <label>Credit Limit <span style="color:var(--o-dim);font-size:0.6875rem;">(optional)</span></label>
                                 <input type="number" step="0.01" name="credit_limit" placeholder="0.00">
                             </div>
                             <div class="form-group">
-                                <label>Min Payment <span style="color:var(--o-dim);font-size:11px;">(optional)</span></label>
+                                <label>Min Payment <span style="color:var(--o-dim);font-size:0.6875rem;">(optional)</span></label>
                                 <input type="number" step="0.01" name="minimum_payment" placeholder="0.00">
                             </div>
                             <div class="form-group">
-                                <label>Due Day <span style="color:var(--o-dim);font-size:11px;">day of month 1–28</span></label>
+                                <label>Due Day <span style="color:var(--o-dim);font-size:0.6875rem;">day of month 1–28</span></label>
                                 <input type="number" min="1" max="28" name="due_day" placeholder="e.g. 15">
                             </div>
                         </div>
@@ -415,7 +415,7 @@
 
                 <!-- Provider allowances: "used" is auto-summed from the plans below -->
                 <div style="margin-bottom:20px;">
-                    <p style="font-size:12px;font-weight:600;color:var(--o-dim);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">Allowances — used vs available</p>
+                    <p style="font-size:0.75rem;font-weight:600;color:var(--o-dim);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">Allowances — used vs available</p>
                     <% providers.forEach(p => { %>
                     <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--o-surface-3);flex-wrap:wrap;">
                         <div style="min-width:110px;display:flex;align-items:center;gap:7px;">
@@ -429,23 +429,23 @@
                         </div>
                         <% if (p.allowance > 0) { %>
                             <div style="flex:1;min-width:170px;">
-                                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;">
+                                <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:3px;">
                                     <span style="color:var(--o-danger);">$<%= p.used.toFixed(2) %> used</span>
                                     <span style="color:var(--o-accent);">$<%= p.available.toFixed(2) %> left</span>
                                 </div>
                                 <div style="background:var(--o-surface-2);border-radius:3px;height:6px;overflow:hidden;">
                                     <div style="height:100%;width:<%= p.pct.toFixed(0) %>%;background:<%= p.pct > 80 ? 'var(--o-danger)' : p.pct > 50 ? 'var(--o-warn)' : 'var(--o-accent)' %>;"></div>
                                 </div>
-                                <span style="font-size:11px;color:var(--o-dim);"><%= p.pct.toFixed(0) %>% of $<%= p.allowance.toFixed(2) %> allowance</span>
+                                <span style="font-size:0.6875rem;color:var(--o-dim);"><%= p.pct.toFixed(0) %>% of $<%= p.allowance.toFixed(2) %> allowance</span>
                             </div>
                         <% } else { %>
-                            <span style="flex:1;min-width:170px;font-size:12px;color:var(--o-dim);">$<%= p.used.toFixed(2) %> in active plans — set an allowance to track usage</span>
+                            <span style="flex:1;min-width:170px;font-size:0.75rem;color:var(--o-dim);">$<%= p.used.toFixed(2) %> in active plans — set an allowance to track usage</span>
                         <% } %>
                         <form action="/providers" method="post" style="display:flex;flex-direction:column;gap:4px;margin:0;align-items:flex-end;">
                             <input type="hidden" name="name" value="<%= p.name %>">
                             <div style="display:flex;gap:6px;align-items:center;">
                                 <input type="number" step="0.01" name="allowance" value="<%= p.allowance || '' %>" placeholder="allowance" style="width:110px;padding:6px 8px;font-size:13px;">
-                                <button type="submit" style="padding:6px 12px;font-size:12px;">Set</button>
+                                <button type="submit" style="padding:6px 12px;font-size:0.75rem;">Set</button>
                             </div>
                             <input type="url" name="icon_url" value="<%= p.icon_url || '' %>" placeholder="icon URL (optional)" style="width:100%;max-width:236px;padding:4px 8px;font-size:11px;color:var(--o-dim);background:var(--o-bg);border:1px solid var(--o-surface-3);border-radius:4px;">
                         </form>
@@ -453,10 +453,10 @@
                     <% }) %>
                     <!-- Add a custom provider -->
                     <form action="/providers" method="post" style="display:flex;gap:6px;align-items:center;margin-top:10px;flex-wrap:wrap;">
-                        <input type="text" name="name" placeholder="Add other provider (e.g. Sezzle)" style="flex:1;min-width:130px;padding:6px 8px;font-size:13px;">
-                        <input type="number" step="0.01" name="allowance" placeholder="allowance" style="width:95px;padding:6px 8px;font-size:13px;">
-                        <input type="url" name="icon_url" placeholder="icon URL" style="width:130px;padding:6px 8px;font-size:13px;">
-                        <button type="submit" style="padding:6px 12px;font-size:12px;">+ Add</button>
+                        <input type="text" name="name" placeholder="Add other provider (e.g. Sezzle)" style="flex:1;min-width:130px;padding:6px 8px;font-size:0.8125rem;">
+                        <input type="number" step="0.01" name="allowance" placeholder="allowance" style="width:95px;padding:6px 8px;font-size:0.8125rem;">
+                        <input type="url" name="icon_url" placeholder="icon URL" style="width:130px;padding:6px 8px;font-size:0.8125rem;">
+                        <button type="submit" style="padding:6px 12px;font-size:0.75rem;">+ Add</button>
                     </form>
                 </div>
 
@@ -496,7 +496,7 @@
                         <td>$<%= inst.payment_amount.toFixed(2) %></td>
                         <td><%= inst.remaining_payments %> left</td>
                         <td>$<%= left.toFixed(2) %></td>
-                        <td><%- dueLabel %> <span style="color:var(--o-dim);font-size:11px;">(<%= due.toLocaleDateString('en-US',{month:'short',day:'numeric'}) %>)</span></td>
+                        <td><%- dueLabel %> <span style="color:var(--o-dim);font-size:0.6875rem;">(<%= due.toLocaleDateString('en-US',{month:'short',day:'numeric'}) %>)</span></td>
                         <td class="actions">
                             <div class="stack-actions">
                                 <a href="/installments/paid/<%= inst.id %>" class="edit-btn" data-confirm="Mark payment made and advance due date?" data-confirm-label="Mark paid" data-confirm-danger="0">✓ Paid</a>
@@ -575,9 +575,9 @@
                             const sign = isExpense ? '−' : '+';
                         %>
                         <tr>
-                            <td style="white-space:nowrap;font-size:13px;color:var(--o-dim);"><%= t.date %></td>
+                            <td style="white-space:nowrap;font-size:0.8125rem;color:var(--o-dim);"><%= t.date %></td>
                             <td><%= t.description %></td>
-                            <td><span style="font-size:12px;color:var(--o-dim);"><%= t.category || '—' %></span></td>
+                            <td><span style="font-size:0.75rem;color:var(--o-dim);"><%= t.category || '—' %></span></td>
                             <td style="color:<%= amtColor %>;font-weight:600;white-space:nowrap;"><%= sign %>$<%= Math.abs(t.amount).toFixed(2) %></td>
                             <td class="actions">
                                 <a href="/transactions/edit/<%= t.id %>" class="edit-btn">Edit</a>
@@ -603,11 +603,11 @@
                                 <input type="text" name="description" placeholder="e.g., Groceries at Walmart" required>
                             </div>
                             <div class="form-group">
-                                <label>Amount <span style="color:var(--o-dim);font-size:11px;">positive=expense, negative=refund</span></label>
+                                <label>Amount <span style="color:var(--o-dim);font-size:0.6875rem;">positive=expense, negative=refund</span></label>
                                 <input type="number" step="0.01" name="amount" placeholder="0.00" required>
                             </div>
                             <div class="form-group">
-                                <label>Category <span style="color:var(--o-dim);font-size:11px;">(optional)</span></label>
+                                <label>Category <span style="color:var(--o-dim);font-size:0.6875rem;">(optional)</span></label>
                                 <input type="text" name="category" list="tx-categories" placeholder="e.g., Groceries">
                             </div>
                             <div class="form-group">
