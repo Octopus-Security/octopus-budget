@@ -547,3 +547,30 @@ body.login-page {
 .cc-note { color: var(--o-muted); font-size: 0.85rem; margin: 0 0 12px; }
 .cc-form .form-group input, .cc-form .form-group select, .cc-form .form-group textarea { min-height: 44px; font-size: max(16px, 1rem); }
 .cc-form button[type="submit"] { min-height: 44px; }
+
+/* Checkboxes, radios and switches are drawn by us, never by the browser (owner, 2026-12-26). Same look and rules as
+   octopus-kit ui/base.css. They stay real inputs. `:where(input)[type]` weighs one class, so a class that hides a box
+   still wins. role="switch" makes a slider. */
+:where(input)[type="checkbox"], :where(input)[type="radio"] {
+  -webkit-appearance: none; appearance: none; box-sizing: border-box; flex: none;
+  display: inline-grid; place-content: center; vertical-align: middle;
+  width: 1.25rem; height: 1.25rem; min-height: 0 !important; margin: 0; padding: 0 !important;
+  background: var(--o-bg); color: var(--o-accent-ink); border: 1.5px solid var(--o-dim); border-radius: 5px;
+  cursor: pointer; transition: background-color .15s, border-color .15s;
+}
+:where(input)[type="radio"] { border-radius: 50%; }
+:where(input)[type="checkbox"]::before, :where(input)[type="radio"]::before { content: ""; width: 0.7rem; height: 0.7rem; background: currentColor; transform: scale(0); transition: transform .15s; }
+:where(input)[type="checkbox"]::before { clip-path: polygon(14% 47%, 4% 60%, 38% 90%, 97% 19%, 85% 8%, 36% 67%); }
+:where(input)[type="radio"]::before { width: 0.5rem; height: 0.5rem; border-radius: 50%; }
+:where(input)[type="checkbox"]:where(:checked, :indeterminate), :where(input)[type="radio"]:where(:checked) { background: var(--o-accent); border-color: var(--o-accent); }
+:where(input)[type="checkbox"]:where(:checked, :indeterminate)::before, :where(input)[type="radio"]:where(:checked)::before { transform: scale(1); }
+:where(input)[type="checkbox"]:where(:indeterminate)::before { clip-path: inset(40% 8%); }
+:where(input)[type="checkbox"]:where(:disabled), :where(input)[type="radio"]:where(:disabled) { opacity: 0.5; cursor: not-allowed; }
+:where(input)[type="checkbox"]:focus-visible, :where(input)[type="radio"]:focus-visible { outline: 2px solid var(--o-accent); outline-offset: 2px; }
+:where(input)[type="checkbox"]:where([role="switch"]) { place-content: center start; width: 2.5rem; height: 1.5rem; border-radius: 999px; }
+:where(input)[type="checkbox"]:where([role="switch"])::before { width: 1rem; height: 1rem; margin-inline-start: 0.1875rem; border-radius: 50%; clip-path: none; background: var(--o-muted); transform: none; }
+:where(input)[type="checkbox"]:where([role="switch"]):where(:checked)::before { background: var(--o-accent-ink); transform: translateX(1rem); }
+@media (forced-colors: active) {
+  :where(input)[type="checkbox"], :where(input)[type="radio"] { -webkit-appearance: auto; appearance: auto; }
+  :where(input)[type="checkbox"]::before, :where(input)[type="radio"]::before { content: none; }
+}
