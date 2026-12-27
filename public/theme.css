@@ -574,3 +574,6 @@ body.login-page {
   :where(input)[type="checkbox"], :where(input)[type="radio"] { -webkit-appearance: auto; appearance: auto; }
   :where(input)[type="checkbox"]::before, :where(input)[type="radio"]::before { content: none; }
 }
+/* Links that stand on their own: things a finger can hit (octopus-kit docs/layout.md rule 21). */
+.link-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.link-row a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 14px; border: 1px solid var(--o-border); border-radius: 8px; background: var(--o-surface-2); color: var(--o-text); text-decoration: none; overflow-wrap: anywhere; }
