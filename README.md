@@ -185,14 +185,36 @@ There is no dev-mode login or bypass.
 
 ## Routes
 
-Everything else is listed in the Map above (`index.js`, `planner/routes.js`). The credit card routes:
+`index.js` holds them all except the paycheck planner (`planner/routes.js`) and the cards (`lib/cards-routes.js`). Pages are behind `requireLogin` (signed in plus the app gate; `ensureUserDb` opens your own database), the JSON API behind `authenticateJWT`. A delete or mark-paid link followed from another site is refused (`lib/same-site-guard.js`). `api/` is not mounted.
 
-- `GET /cards` (`requireLogin`): summary plus one block per card, highest purchase APR first; `?edit=<id>` fills the form.
-- `POST /cards`: add or update (a hidden `id`, or the same name, updates). Refuses a full card number in
-  name/issuer/notes/rewards, and `last4` that is not exactly 4 digits.
-- `POST /cards/:id/delete`: removes a `kind='card'` row only (POST, so another site cannot trigger it).
-- `GET /api/cards` (`authenticateJWT`): `{ cards, summary }`.
+| Path | Method | Auth | Purpose |
+|---|---|---|---|
+| `/health`, `/api/build` | GET | none | liveness and build stamp |
+| `/kit/*`, `/_kit/:file` | GET | none | the suite kit's files and dialog |
+| `/api/user-data` | POST | one-time ticket from auth | export or delete one person's data |
+| `/login`, `/register`, `/logout` | GET | none | redirect to the central sign-in, sign-up or sign-out |
+| `/api/auth/login` | POST | none | passes a login to octopus-auth (503 if it can't be reached) |
+| `/api/auth/register` | POST | none | 410: sign-up moved to octopus-auth |
+| `/` | GET | signed in | the dashboard |
+| `/subscriptions`, `/subscriptions/edit/:id`, `/subscriptions/delete/:id` | POST, GET | signed in | add, edit or delete a subscription |
+| `/accounts`, `/accounts/delete/:id` | POST, GET | signed in | add or delete an account balance |
+| `/income` | POST | signed in | set income |
+| `/debts`, `/debts/delete/:id` | POST, GET | signed in | add, update or delete a debt |
+| `/credit-scores` | POST | signed in | record a credit score |
+| `/graphs` | GET | signed in | the graphs |
+| `/providers`, `/providers/delete/:id` | POST, GET | signed in | pay-later providers |
+| `/installments`, `/installments/paid/:id`, `/installments/delete/:id` | POST, GET | signed in | a pay-later plan, mark a payment paid, delete it |
+| `/transactions`, `/transactions/edit/:id`, `/transactions/delete/:id` | POST, GET | signed in | log, edit or delete spending |
+| `/settings`, `/settings/change-password` | GET, POST | signed in | settings |
+| `/cards`, `/cards/:id/delete` | GET, POST | signed in | credit cards (refuses a full card number; `last4` must be 4 digits) |
+| `/plan`, `/plan.json`, `/plan/settings` | GET, POST | signed in | the check-to-check plan |
+| `/plan/bills`, `/plan/bills/subscription/:id`, `/plan/bills/debt/:id` | GET, POST | signed in | bills in the plan |
+| `/paychecks`, `/paychecks/sources`, `/sources/:id`, `/sources/:id/delete`, `/sources/:id/apply-average`, `/paychecks/checkin` | GET, POST | signed in | paychecks and the payday check-in |
+| `/api/internal/transactions` | POST | `x-internal-secret` (fails closed when unset) | another service records a purchase |
+| `/api/subscriptions`, `/api/accounts`, `/api/income`, `/api/debts` (and `/:id`) | GET, POST, PUT, DELETE | `authenticateJWT` | the same data as JSON |
+| `/api/cards` | GET | `authenticateJWT` | cards and their summary |
 
+Keep this table in the same commit as a route change.
 ## Adding things
 
 `npm test` runs `node --test test/*.test.js`. With no local `node_modules`, borrow a sibling's with
